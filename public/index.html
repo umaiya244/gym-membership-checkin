@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitZone | Gym Management</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">F</span><div>FITZONE<small>GYM MANAGEMENT</small></div></div>
+    <nav><a class="active" href="#dashboard">▦ <span>Dashboard</span></a><a href="#members">♙ <span>Members</span></a><a href="#checkin">✓ <span>Check In</span></a></nav>
+    <div class="side-note">STRONGER EVERY DAY</div>
+  </aside>
+  <main class="main">
+    <header><div><p class="eyebrow">FITNESS CENTER / OVERVIEW</p><h1>Gym Dashboard</h1></div><div class="admin">● <span>Admin</span></div></header>
+    <section id="dashboard">
+      <div class="welcome"><div><p>WELCOME BACK</p><h2>Manage your gym, simply.</h2><span>Track memberships and daily attendance in one place.</span></div><div class="welcome-mark">FIT<br>ZONE</div></div>
+      <div class="stats">
+        <article><span>Total Members</span><strong id="totalMembers">0</strong><small>Registered members</small></article>
+        <article><span>Active Members</span><strong id="activeMembers">0</strong><small>Valid memberships</small></article>
+        <article><span>Expired Members</span><strong id="expiredMembers">0</strong><small>Need renewal</small></article>
+        <article><span>Today's Check-ins</span><strong id="todayCheckins">0</strong><small>Attendance today</small></article>
+      </div>
+    </section>
+    <section id="members" class="panel">
+      <div class="section-head"><div><p class="eyebrow">MEMBER DIRECTORY</p><h2>Gym Members</h2></div><button class="primary" onclick="openMemberForm()">+ Add Member</button></div>
+      <div class="toolbar"><input id="search" placeholder="Search by name or email..." oninput="renderMembers()"><span id="memberCount"></span></div>
+      <div class="table-wrap"><table><thead><tr><th>MEMBER</th><th>PHONE</th><th>PLAN</th><th>START DATE</th><th>END DATE</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="membersBody"></tbody></table></div>
+    </section>
+    <section id="checkin" class="lower-grid">
+      <div class="panel check-panel"><p class="eyebrow">ATTENDANCE</p><h2>Member Check-in</h2><p class="muted">Only members with a valid membership can check in.</p>
+        <label for="checkinMember">Choose member</label><select id="checkinMember"><option value="">Select a member</option></select>
+        <button class="primary full" onclick="checkIn()">✓ Record Check-in</button><div id="checkMessage" class="message"></div>
+      </div>
+      <div class="panel"><div class="section-head"><div><p class="eyebrow">LATEST ACTIVITY</p><h2>Recent Check-ins</h2></div><button class="light" onclick="loadCheckins()">↻ Refresh</button></div><div id="checkinList" class="check-list"></div></div>
+    </section>
+    <footer>FITZONE GYM MANAGEMENT <span>MEMBERSHIP • ATTENDANCE • PROGRESS</span></footer>
+  </main>
+  <div id="modal" class="modal"><div class="modal-card"><button class="close" onclick="closeMemberForm()">×</button><p class="eyebrow">NEW REGISTRATION</p><h2>Add Gym Member</h2>
+    <form id="memberForm">
+      <label>Full name<input name="full_name" required placeholder="Enter member name"></label>
+      <label>Email address<input name="email" type="email" required placeholder="name@example.com"></label>
+      <div class="form-row"><label>Phone<input name="phone" placeholder="01XXXXXXXXX"></label><label>Gender<select name="gender"><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select></label></div>
+      <label>Membership plan<select name="membership_plan" required><option>Monthly</option><option>Quarterly</option><option>Yearly</option></select></label>
+      <div class="form-row"><label>Start date<input name="start_date" type="date" required></label><label>End date<input name="end_date" type="date" required></label></div>
+      <button class="primary full" type="submit">Save Member</button><div id="formMessage" class="message"></div>
+    </form>
+  </div></div>
+  <script src="app.js"></script>
+</body></html>
